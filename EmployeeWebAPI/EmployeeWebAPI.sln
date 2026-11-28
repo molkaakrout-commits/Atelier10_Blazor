@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37710.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmployeeWebAPI", "EmployeeWebAPI\EmployeeWebAPI.csproj", "{C48EAC39-9DDD-4224-B841-801529E5BFEA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MesClasses", "MesClasses\MesClasses.csproj", "{C5A9B51D-705E-443E-9D81-DC717B969109}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C48EAC39-9DDD-4224-B841-801529E5BFEA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C48EAC39-9DDD-4224-B841-801529E5BFEA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C48EAC39-9DDD-4224-B841-801529E5BFEA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C48EAC39-9DDD-4224-B841-801529E5BFEA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C5A9B51D-705E-443E-9D81-DC717B969109}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C5A9B51D-705E-443E-9D81-DC717B969109}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C5A9B51D-705E-443E-9D81-DC717B969109}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C5A9B51D-705E-443E-9D81-DC717B969109}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {800BB985-AD37-480E-9767-0B73E8A75512}
+	EndGlobalSection
+EndGlobal

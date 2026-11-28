@@ -1,0 +1,113 @@
+﻿@page "/editemployee/{id}"
+@inherits EditEmployeeBase
+
+<PageTitle>Edit Employee</PageTitle>
+
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h1 class="h3 mb-1">Edit Employee</h1>
+        <p class="text-muted mb-0">Mise à jour de @Employee.FirstName @Employee.LastName</p>
+    </div>
+    <a href="/EmployeeList" class="btn btn-outline-secondary">Back</a>
+</div>
+
+@if (IsLoading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="text-muted mt-2 mb-0">Chargement...</p>
+    </div>
+}
+else if (!string.IsNullOrWhiteSpace(ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">@ErrorMessage</div>
+    <a href="/EmployeeList" class="btn btn-primary">Back to list</a>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="card-body">
+            @if (!string.IsNullOrWhiteSpace(Employee.PhotoPath))
+            {
+                <div class="text-center mb-4">
+                    <img src="@($"images/{Employee.PhotoPath}")" class="img-thumbnail" style="max-height: 180px;" alt="Photo de @Employee.FirstName" />
+                </div>
+            }
+
+            <EditForm Model="@Employee" OnValidSubmit="UpdateEmployee">
+                <DataAnnotationsValidator />
+                <ValidationSummary class="alert alert-danger" />
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="firstName" class="form-label">Prénom</label>
+                        <InputText id="firstName" class="form-control" placeholder="Prénom"
+                                   @bind-Value="Employee.FirstName" />
+                        <ValidationMessage For="() => Employee.FirstName" class="text-danger" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="lastName" class="form-label">Nom</label>
+                        <InputText id="lastName" class="form-control" placeholder="Nom"
+                                   @bind-Value="Employee.LastName" />
+                        <ValidationMessage For="() => Employee.LastName" class="text-danger" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="email" class="form-label">Email</label>
+                        <InputText id="email" class="form-control" placeholder="nom@exemple.com"
+                                   @bind-Value="Employee.Email" />
+                        <ValidationMessage For="() => Employee.Email" class="text-danger" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="dateOfBrith" class="form-label">Date de naissance</label>
+                        <InputDate id="dateOfBrith" class="form-control" @bind-Value="Employee.DateOfBrith" />
+                        <ValidationMessage For="() => Employee.DateOfBrith" class="text-danger" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="gender" class="form-label">Genre</label>
+                        <InputSelect id="gender" class="form-select" @bind-Value="Employee.Gender">
+                            <option value="@Gender.Male">Male</option>
+                            <option value="@Gender.Female">Female</option>
+                        </InputSelect>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="department" class="form-label">Département</label>
+                        <InputSelect id="department" class="form-select" @bind-Value="DepartmentId">
+                            <option value="0">-- Sélectionner --</option>
+                            @foreach (var department in Departments)
+                            {
+                                <option value="@department.DepartmentId">@department.DepartmentName</option>
+                            }
+                        </InputSelect>
+                        <ValidationMessage For="() => Employee.DepartmentId" class="text-danger" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="photoPath" class="form-label">Photo</label>
+                        <InputText id="photoPath" class="form-control" placeholder="photo1.png"
+                                   @bind-Value="Employee.PhotoPath" />
+                        <ValidationMessage For="() => Employee.PhotoPath" class="text-danger" />
+                        <small class="form-text text-muted">Nom du fichier présent dans wwwroot/images.</small>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary" disabled="@IsSaving">
+                        @if (IsSaving)
+                        {
+                            <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                        }
+                        Save
+                    </button>
+                    <a href="/EmployeeList" class="btn btn-outline-secondary">Back</a>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}

@@ -1,0 +1,73 @@
+﻿@page "/EmployeeList"
+@inherits EmployeeListBase
+
+<PageTitle>Employee List</PageTitle>
+
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+        <h1 class="h3 mb-1">Employees</h1>
+        <p class="text-muted mb-0">Consultez, modifiez ou supprimez les employés.</p>
+    </div>
+    <a href="/createemployee" class="btn btn-primary">Add Employee</a>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">@ErrorMessage</div>
+}
+
+@if (!string.IsNullOrWhiteSpace(SuccessMessage))
+{
+    <div class="alert alert-success" role="alert">@SuccessMessage</div>
+}
+
+@if (Employees == null)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="text-muted mt-2 mb-0">Chargement des employés...</p>
+    </div>
+}
+else if (!Employees.Any())
+{
+    <div class="card shadow-sm text-center py-5">
+        <div class="card-body">
+            <h2 class="h5">Aucun employé pour le moment</h2>
+            <p class="text-muted">Commencez par créer votre première fiche.</p>
+            <a href="/createemployee" class="btn btn-primary">Add Employee</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        @foreach (var employee in Employees)
+        {
+            <div class="col" @key="employee.EmployeeId">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span class="fw-semibold">@employee.FirstName @employee.LastName</span>
+                        <span class="badge bg-secondary">#@employee.EmployeeId</span>
+                    </div>
+                    <img class="card-img-top" style="height: 13rem; object-fit: cover;"
+                         src="@($"images/{employee.PhotoPath}")"
+                         alt="Photo de @employee.FirstName" />
+                    <div class="card-body">
+                        <p class="card-text mb-1"><span class="text-muted">Email :</span> @employee.Email</p>
+                        <p class="card-text mb-1"><span class="text-muted">Genre :</span> @employee.Gender</p>
+                        <p class="card-text mb-1"><span class="text-muted">Naissance :</span> @employee.DateOfBrith.ToShortDateString()</p>
+                        <p class="card-text mb-0"><span class="text-muted">Département :</span> @GetDepartmentName(employee)</p>
+                    </div>
+                    <div class="card-footer bg-white border-0 text-center pb-3">
+                        <a href="@($"EmployeeDetails/{employee.EmployeeId}")" class="btn btn-sm btn-outline-primary">View</a>
+                        <a href="@($"editemployee/{employee.EmployeeId}")" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <button type="button" class="btn btn-sm btn-outline-danger"
+                                @onclick="() => DeleteEmployeeAsync(employee)" disabled="@IsDeleting">Delete</button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
